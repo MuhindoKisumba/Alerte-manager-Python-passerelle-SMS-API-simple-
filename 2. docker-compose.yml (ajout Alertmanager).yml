@@ -1,0 +1,15 @@
+services:
+
+  alertmanager:
+    image: prom/alertmanager
+    container_name: alertmanager_epi
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml
+    ports:
+      - "9093:9093"
+
+  sms-api:
+    build: ./sms
+    container_name: sms_gateway
+    ports:
+      - "5000:5000"

@@ -1,0 +1,25 @@
+global:
+  smtp_smarthost: "smtp.gmail.com:587"
+  smtp_from: "alerts@tondomaine.com"
+  smtp_auth_username: "alerts@tondomaine.com"
+  smtp_auth_password: "MOT_DE_PASSE"
+
+route:
+  receiver: "default"
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 5m
+
+receivers:
+
+- name: "default"
+
+  email_configs:
+  - to: "admin@tondomaine.com"
+
+  telegram_configs:
+  - bot_token: "TON_TOKEN_TELEGRAM"
+    chat_id: "TON_CHAT_ID"
+
+  webhook_configs:
+  - url: "http://sms-api:5000/send"
